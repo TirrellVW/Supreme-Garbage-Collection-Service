@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Supreme Garbage Collection Service | Malverne, NY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #D0021B;
+      --red-dark: #A00015;
+      --red-light: #FF1F3A;
+      --blue: #003087;
+      --blue-mid: #004BBD;
+      --blue-light: #0057D9;
+      --white: #FFFFFF;
+      --off-white: #F2F4F8;
+      --slate: #1A2340;
+      --gray: #6B7A99;
+      --light-gray: #E8ECF5;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--white);
+      color: var(--slate);
+      overflow-x: hidden;
+    }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .ann-bar {
+      background: var(--red);
+      color: white;
+      text-align: center;
+      padding: 9px 20px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .ann-bar a { color: white; text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(0,0,40,0.35);
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 0;
+      text-decoration: none;
+    }
+    .nav-logo-top {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .nav-logo-top span { color: var(--red-light); }
+    .nav-logo-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.1); color: white; }
+    .nav-call {
+      background: var(--red) !important;
+      color: white !important;
+      padding: 9px 20px !important;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .nav-call:hover { background: var(--red-dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--slate);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(100deg, rgba(0,48,135,0.96) 0%, rgba(0,48,135,0.75) 45%, rgba(26,35,64,0.88) 100%),
+        url('https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=1600&q=80') center/cover no-repeat;
+    }
+    /* Diagonal split accent */
+    .hero-accent {
+      position: absolute;
+      top: 0; right: 0;
+      width: 38%;
+      height: 100%;
+      background: var(--red);
+      clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+      opacity: 0.13;
+    }
+    /* Circuit-board dot grid overlay */
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 100px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-left { display: flex; flex-direction: column; gap: 22px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      animation: fadeSlideUp 0.5s ease both;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 30px;
+      background: var(--red-light);
+    }
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 7.5vw, 6rem);
+      color: white;
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      animation: fadeSlideUp 0.55s 0.1s ease both;
+    }
+    .hero h1 .accent { color: var(--red-light); }
+    .hero h1 .outline {
+      -webkit-text-stroke: 2px white;
+      color: transparent;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.7;
+      max-width: 500px;
+      animation: fadeSlideUp 0.55s 0.2s ease both;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: fadeSlideUp 0.55s 0.3s ease both;
+    }
+    .btn-red {
+      background: var(--red);
+      color: white;
+      padding: 15px 34px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--red);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent;
+      color: white;
+      padding: 15px 34px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255,255,255,0.45);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: white; background: rgba(255,255,255,0.07); }
+
+    /* Hero card */
+    .hero-card {
+      background: white;
+      padding: 36px 30px;
+      border-top: 5px solid var(--red);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      animation: fadeSlideUp 0.6s 0.4s ease both;
+    }
+    .hero-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      border-radius: 4px;
+    }
+    .card-row strong {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gray);
+      margin-bottom: 2px;
+    }
+    .card-row span { font-size: 0.95rem; color: var(--slate); font-weight: 500; }
+    .card-row a { color: var(--blue); font-weight: 600; text-decoration: none; font-size: 1.05rem; }
+    .card-row a:hover { color: var(--red); }
+    .card-cta {
+      display: block;
+      background: var(--blue);
+      color: white;
+      text-align: center;
+      padding: 14px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-top: 24px;
+      transition: background 0.2s;
+    }
+    .card-cta:hover { background: var(--blue-light); }
+
+    .hero-wave {
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      z-index: 3;
+    }
+
+    /* ── SECTION SHARED ── */
+    .section { padding: 90px 48px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--red);
+    }
+    h2 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      text-transform: uppercase;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--slate);
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--off-white); }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .svc-card {
+      background: white;
+      padding: 32px 26px;
+      border-bottom: 4px solid transparent;
+      box-shadow: 0 2px 12px rgba(0,20,80,0.07);
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .svc-card:hover { border-color: var(--blue); transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,20,80,0.13); }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-num {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 3.5rem;
+      color: var(--light-gray);
+      line-height: 1;
+      position: absolute;
+      top: 16px; right: 20px;
+    }
+    .svc-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+    .svc-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .svc-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.65; }
+
+    /* ── STATS RIBBON ── */
+    .stats-ribbon {
+      background: linear-gradient(100deg, var(--blue) 0%, var(--blue-mid) 50%, var(--slate) 100%);
+      padding: 60px 48px;
+    }
+    .stats-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 3rem;
+      color: white;
+      line-height: 1;
+      display: block;
+    }
+    .stat-num span { color: var(--red-light); }
+    .stat-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ── WHY US ── */
+    .why { background: white; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 70px;
+      align-items: start;
+      margin-top: 50px;
+    }
+    .why-visual {
+      position: relative;
+    }
+    .why-img-box {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--slate) 100%);
+      padding: 50px 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-img-box::after {
+      content: '♻';
+      position: absolute;
+      font-size: 12rem;
+      right: -20px;
+      bottom: -20px;
+      opacity: 0.06;
+      line-height: 1;
+    }
+    .why-img-box h3 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .why-img-box p {
+      font-size: 0.97rem;
+      line-height: 1.75;
+      opacity: 0.82;
+      position: relative;
+      z-index: 1;
+    }
+    .why-accent-bar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--red) 40%, var(--blue-light) 100%);
+    }
+    .why-badge {
+      background: var(--red);
+      color: white;
+      display: inline-block;
+      padding: 8px 20px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 24px; }
+    .why-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .why-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .why-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--off-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      border: 2px solid var(--light-gray);
+    }
+    .why-item h4 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 5px;
+    }
+    .why-item p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── SERVICE AREA ── */
+    .area-section { background: var(--slate); }
+    .area-section h2 { color: white; }
+    .area-section .section-label { color: #7AADFF; }
+    .area-section .section-label::after { background: #7AADFF; }
+    .area-section .subtitle { color: rgba(255,255,255,0.6); margin-top: 10px; margin-bottom: 40px; font-size: 1rem; }
+    .area-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .area-tag {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.75);
+      padding: 9px 20px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: default;
+      transition: all 0.2s;
+    }
+    .area-tag:hover { background: var(--blue); border-color: var(--blue); color: white; }
+    .area-tag.primary { background: var(--red); border-color: var(--red); color: white; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--red);
+      padding: 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .cta-band-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 70px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-band h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .cta-band p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-top: 6px; }
+    .cta-phone-big {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: white;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.2s;
+    }
+    .cta-phone-big:hover { opacity: 0.85; }
+    .phone-icon-circle {
+      width: 52px;
+      height: 52px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--off-white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 50px;
+    }
+    .contact-box {
+      background: white;
+      padding: 40px 36px;
+      box-shadow: 0 2px 16px rgba(0,20,80,0.08);
+      border-top: 4px solid var(--blue);
+    }
+    .contact-box h3 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 28px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .contact-icon.red { background: var(--red); }
+    .contact-item strong {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 3px;
+    }
+    .contact-item a { color: var(--blue); font-weight: 600; text-decoration: none; font-size: 1rem; }
+    .contact-item a:hover { color: var(--red); }
+    .contact-item span { font-size: 0.95rem; color: var(--slate); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      padding: 8px 12px;
+      background: var(--off-white);
+      border-radius: 4px;
+    }
+    .hours-row .day { font-weight: 600; color: var(--slate); }
+    .hours-row .time { color: var(--gray); font-size: 0.82rem; }
+    .hours-row.closed .day { color: var(--gray); }
+    .hours-row.closed .time { color: var(--red); font-weight: 600; }
+    .hours-row.open { border-left: 3px solid var(--blue); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--slate);
+      color: rgba(255,255,255,0.45);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    footer .foot-logo {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+    }
+    footer .foot-logo span { color: var(--red-light); }
+    footer a { color: rgba(255,255,255,0.45); text-decoration: none; }
+    footer a:hover { color: white; }
+
+    /* ── DIVIDER ── */
+    .flag-divider {
+      height: 6px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red) 33%, var(--blue) 33%, var(--blue) 66%, var(--red) 66%);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section { padding: 60px 20px; }
+      .hero-content { grid-template-columns: 1fr; padding: 70px 20px 50px; }
+      .hero-card { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cta-band { padding: 0 20px; }
+      .cta-band-inner { flex-direction: column; text-align: center; }
+      footer { flex-direction: column; text-align: center; padding: 24px 20px; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">
+  📢 Serving Nassau & Suffolk County &nbsp;·&nbsp; Mon–Fri, 7:30AM–6PM &nbsp;·&nbsp;
+  <a href="tel:5165913696">(516) 591-3696</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-top"><span>Supreme</span> Garbage Collection</span>
+    <span class="nav-logo-sub">Malverne, New York</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#areas">Coverage</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:5165913696" class="nav-call">📞 (516) 591-3696</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Malverne, New York &nbsp;·&nbsp; Nassau County</div>
+      <h1>
+        <span class="outline">SUPREME</span><br>
+        GARBAGE<br>
+        <span class="accent">COLLECTION.</span>
+      </h1>
+      <p class="hero-desc">Reliable, professional waste collection serving Long Island residents and businesses. On time, every time — Monday through Friday.</p>
+      <div class="hero-ctas">
+        <a href="tel:5165913696" class="btn-red">📞 Call Now</a>
+        <a href="#services" class="btn-ghost">Our Services ↓</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📋 Business Info</h3>
+      <div class="card-row">
+        <div class="card-icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <a href="tel:5165913696">(516) 591-3696</a>
+        </div>
+      </div>
+      <div class="card-row">
+        <div class="card-icon">📍</div>
+        <div>
+          <strong>Address</strong>
+          <span>269 Hempstead Ave #227<br>Malverne, NY 11565</span>
+        </div>
+      </div>
+      <div class="card-row">
+        <div class="card-icon">🕖</div>
+        <div>
+          <strong>Hours</strong>
+          <span>Mon – Fri: 7:30 AM – 6:00 PM<br>Sat – Sun: <strong style="color:var(--red)">Closed</strong></span>
+        </div>
+      </div>
+      <a href="tel:5165913696" class="card-cta">📞 Call for a Free Quote</a>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F2F4F8"/>
+  </svg>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2>COMPLETE WASTE<br>MANAGEMENT SOLUTIONS</h2>
+      </div>
+      <a href="tel:5165913696" class="btn-red" style="flex-shrink:0;">Get a Free Quote</a>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <span class="svc-num">01</span>
+        <span class="svc-icon">🗑️</span>
+        <h3>Residential Garbage Pickup</h3>
+        <p>Scheduled weekly curbside collection for homes across Nassau and Suffolk County. Clean, punctual, and dependable service you can count on.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">02</span>
+        <span class="svc-icon">🏢</span>
+        <h3>Commercial Waste Removal</h3>
+        <p>Tailored collection plans for businesses, offices, retail stores, and restaurants. We work around your schedule to keep operations running smoothly.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">03</span>
+        <span class="svc-icon">🧹</span>
+        <h3>Bulk & Large Item Pickup</h3>
+        <p>Furniture, appliances, mattresses, and oversized items collected at the curb or from your property — handled with care and proper disposal.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">04</span>
+        <span class="svc-icon">♻️</span>
+        <h3>Recycling Services</h3>
+        <p>Paper, plastics, metals, cardboard — we provide compliant recycling pickup alongside your regular waste service, keeping Long Island green.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">05</span>
+        <span class="svc-icon">🏗️</span>
+        <h3>Construction Debris Removal</h3>
+        <p>Post-renovation cleanups, drywall, lumber, tile, and building materials hauled away efficiently so your job site stays safe and clear.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">06</span>
+        <span class="svc-icon">🏘️</span>
+        <h3>HOA & Property Management</h3>
+        <p>Coordinated waste collection for apartment complexes, condos, and managed communities. Custom schedules, shared containers, and reliable service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS RIBBON -->
+<div class="stats-ribbon">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num">5<span>+</span></span>
+      <span class="stat-label">Years of Service</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">500<span>+</span></span>
+      <span class="stat-label">Clients Served</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Days a Week</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100<span>%</span></span>
+      <span class="stat-label">Local & Reliable</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section why" id="why">
+  <div class="container">
+    <div class="section-label">Why Choose Us</div>
+    <h2>THE SUPREME STANDARD</h2>
+    <div class="why-grid">
+      <div class="why-visual">
+        <div class="why-accent-bar"></div>
+        <div class="why-img-box">
+          <div class="why-badge">Locally Owned &amp; Operated</div>
+          <h3>WASTE MANAGEMENT<br>DONE RIGHT ON<br>LONG ISLAND.</h3>
+          <p>We're not a national chain. Supreme Garbage Collection is a local Long Island business built on reputation, relationships, and results. When you call, you reach a real person — every time.</p>
+        </div>
+        <div style="background:var(--light-gray);padding:24px 28px;display:flex;gap:20px;align-items:center;">
+          <div style="font-size:2rem;">📞</div>
+          <div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);">Call Us Directly</div>
+            <a href="tel:5165913696" style="font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:var(--blue);text-decoration:none;">(516) 591-3696</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-dot">✅</div>
+            <div>
+              <h4>Consistent, Scheduled Pickups</h4>
+              <p>We show up when we say we will. No missed collections, no guesswork — just reliable service that keeps your property clean and compliant.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-dot">💰</div>
+            <div>
+              <h4>Transparent, Competitive Pricing</h4>
+              <p>Straightforward rates with no hidden fees. Call us for a free, no-obligation quote tailored to your home or business needs.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-dot">🤝</div>
+            <div>
+              <h4>Local People, Local Knowledge</h4>
+              <p>We know the roads, the routes, and the regulations on Long Island. Your waste is handled in full compliance with local and state disposal laws.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-dot">🌍</div>
+            <div>
+              <h4>Eco-Responsible Disposal</h4>
+              <p>We prioritize recycling and responsible waste management to minimize landfill impact and keep Long Island beautiful for future generations.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-dot">📞</div>
+            <div>
+              <h4>Easy to Reach, Quick to Respond</h4>
+              <p>Questions, changes, or special requests — call us Monday through Friday, 7:30AM to 6PM and speak directly with our team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="section area-section" id="areas">
+  <div class="container">
+    <div class="section-label">Where We Work</div>
+    <h2>SERVING NASSAU &amp;<br>SUFFOLK COUNTY</h2>
+    <p class="subtitle">Headquartered in Malverne — covering communities across Long Island.</p>
+    <div class="area-tags">
+      <span class="area-tag primary">📍 Malverne</span>
+      <span class="area-tag">Valley Stream</span>
+      <span class="area-tag">Lynbrook</span>
+      <span class="area-tag">Rockville Centre</span>
+      <span class="area-tag">Hempstead</span>
+      <span class="area-tag">Garden City</span>
+      <span class="area-tag">Baldwin</span>
+      <span class="area-tag">Freeport</span>
+      <span class="area-tag">Oceanside</span>
+      <span class="area-tag">Long Beach</span>
+      <span class="area-tag">Elmont</span>
+      <span class="area-tag">West Hempstead</span>
+      <span class="area-tag">Franklin Square</span>
+      <span class="area-tag">Mineola</span>
+      <span class="area-tag">Uniondale</span>
+      <span class="area-tag">East Meadow</span>
+      <span class="area-tag">Levittown</span>
+      <span class="area-tag">Hicksville</span>
+      <span class="area-tag">Babylon</span>
+      <span class="area-tag">& Surrounding Areas</span>
+    </div>
+  </div>
+</section>
+
+<!-- FLAG DIVIDER -->
+<div class="flag-divider"></div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner">
+    <div>
+      <h2>READY TO GET STARTED?</h2>
+      <p>Call us Monday–Friday, 7:30 AM – 6:00 PM for a fast, free quote.</p>
+    </div>
+    <a href="tel:5165913696" class="cta-phone-big">
+      <div class="phone-icon-circle">📞</div>
+      (516) 591-3696
+    </a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2>CONTACT &amp; BUSINESS INFO</h2>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3>📋 Contact Details</h3>
+        <div class="contact-item">
+          <div class="contact-icon red">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:5165913696">(516) 591-3696</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Address</strong>
+            <span>269 Hempstead Ave, Suite #227<br>Malverne, NY 11565</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <strong>Service Area</strong>
+            <span>Nassau &amp; Suffolk County, Long Island</span>
+          </div>
+        </div>
+        <a href="tel:5165913696" class="btn-red" style="margin-top:10px;display:inline-flex;">📞 Call for a Free Quote</a>
+      </div>
+      <div class="contact-box" style="border-top-color:var(--red);">
+        <h3>🕐 Hours of Operation</h3>
+        <div class="hours-grid">
+          <div class="hours-row open"><span class="day">Monday</span><span class="time">7:30AM – 6PM</span></div>
+          <div class="hours-row open"><span class="day">Tuesday</span><span class="time">7:30AM – 6PM</span></div>
+          <div class="hours-row open"><span class="day">Wednesday</span><span class="time">7:30AM – 6PM</span></div>
+          <div class="hours-row open"><span class="day">Thursday</span><span class="time">7:30AM – 6PM</span></div>
+          <div class="hours-row open"><span class="day">Friday</span><span class="time">7:30AM – 6PM</span></div>
+          <div class="hours-row closed"><span class="day">Saturday</span><span class="time">Closed</span></div>
+          <div class="hours-row closed"><span class="day">Sunday</span><span class="time">Closed</span></div>
+        </div>
+        <p style="margin-top:18px;font-size:0.85rem;color:var(--gray);line-height:1.6;">For fastest service, call during business hours. Leave a voicemail after hours and we'll return your call the next business day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo"><span>Supreme</span> Garbage Collection Service</div>
+  <div>269 Hempstead Ave #227, Malverne, NY 11565</div>
+  <div><a href="tel:5165913696">(516) 591-3696</a> &nbsp;·&nbsp; Mon–Fri 7:30AM–6PM</div>
+  <div>© 2025 All Rights Reserved</div>
+</footer>
+
+</body>
+</html>
